@@ -62,18 +62,23 @@ This is the core plugin of the FandanGO application.
    alias fandanGO='/path/for/fandanGO'
    ```
 
-8. Create the core.cfg from template and the directory for your core FandanGO data:
+8. Create the `core.cfg` config file from template and the directory for your core FandanGO data:
 
    ```bash
    cp core.cfg.template core.cfg
-   mkdir /home/<username>/FandanGOUserData
+   ```
+
+   Then edit the core.cfg file to point to your data directory, e.g. `DDBB_PATH = /out` or `DDBB_PATH = /home/USERNAME/FandanGOUserData`
+
+   Then create the directory for your core FandanGO data:
+
+   ```bash
+   mkdir /out
    ```
 
    Data for your projects will be stored here.
 
-   Then edit the core.cfg file to point to your data directory, e.g. `DDBB_PATH = /home/<username>/FandanGOUserData`
-
-8. Play with FandangGO!💃:
+9. Play with FandangGO!💃:
 
    ```bash
    fandanGO --help
@@ -114,7 +119,7 @@ A FandanGO plugin should have:
 
 4. For integrity reasons, your plugin database should store the FandanGO project name as one of the table fields.
 
-You can take as example the fandanGO-cryoem-cnb plugin placed at https://github.com/FragmentScreen/fandanGO-cryoem-cnb
+You can take as example the fandanGO-cryoem-cnb plugin placed at <https://github.com/FragmentScreen/fandanGO-cryoem-cnb>
 
 ## Security Scanning
 
@@ -138,6 +143,7 @@ This repo uses [OSV Scanner](https://github.com/google/osv-scanner) for vulnerab
    ```
 
 **References:**
+
 - [OSV Scanner docs](https://google.github.io/osv-scanner/)
 - [GitHub Action](https://github.com/google/osv-scanner-action)
 - [OSV Database](https://osv.dev/)
