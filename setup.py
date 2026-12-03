@@ -20,5 +20,5 @@ setup(
     author='CNB-CSIC, Carolina Simon, Irene Sanchez',
     author_email='carolina.simon@cnb.csic.es, isanchez@cnb.csic.es',
     packages=find_packages(),
-    install_requires=[requirements]
+    install_requires=requirements
 )

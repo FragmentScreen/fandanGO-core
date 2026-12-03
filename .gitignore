@@ -1,5 +1,30 @@
-build
-config.yaml
-*.egg-info
+# local configuration files
+.env
+core.cfg
+
+# development productivity files 
+TODO.md
+
+# ide config files
+.vscode
+.idea
+
+# Python build files
+venv/
+.venv/
+build/
+dist/
+*.egg
+*.egg-info/
+*.pyc
+__pycache__/
+*.pyo
+
+# Outputs
+*.log
+out/
 *.sqlite
-__pycache__
+
+# OS files
+/.DS_Store
+Thumbs.db
