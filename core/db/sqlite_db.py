@@ -1,110 +1,83 @@
 import datetime
-from core.db.sqlite import connect_to_ddbb, close_connection_to_ddbb
+from pathlib import Path
+
+from fGOdb import Project, SQLiteDB
+
+from core.constants import DBNAME
+
+config_file = Path(__file__).resolve().parents[2] / 'core.cfg'
+_project = None
+column_names = ['project_name', 'start_date', 'plugin_manager']
+
+
+def _get_project():
+    global _project
+    if _project is None:
+        _project = Project(SQLiteDB(config_file, DBNAME))
+    return _project
+
 
 def create_new_project(new_project):
-    connection = None
+    project_name = new_project['project_name']
     try:
-        connection = connect_to_ddbb()
-        cursor = connection.cursor()
-        if check_if_project_exists(new_project['project_name']):
-            print(f'... there is an existing project with the name {new_project["project_name"]}. Choose other name!')
+        if check_if_project_exists(project_name):
+            print(f'... there is an existing project with the name {project_name}. Choose other name!')
         else:
-            cursor.execute('INSERT INTO project VALUES (?, ?, ?)', (new_project['project_name'],
-                                                                    new_project['start_date'],
-                                                                    new_project['plugin_manager']))
-            connection.commit()
-            print(f'... project created with name {new_project["project_name"]}')
+            _get_project().insert(project_name,
+                                  new_project['start_date'],
+                                  new_project['plugin_manager'] or '')
+            print(f'... project created with name {project_name}')
     except Exception as e:
         print(f'... project could not be created because of: {e}')
-    finally:
-        if connection:
-            close_connection_to_ddbb(connection)
 
 
 def update_project(project_name, attribute_name, value):
-    connection = None
     try:
-        connection = connect_to_ddbb()
-        cursor = connection.cursor()
         if check_if_project_exists(project_name):
-            cursor.execute(f'UPDATE project SET {attribute_name} = ? WHERE project_name = ?', (value, project_name))
-            connection.commit()
-            print(f'... updated project with name {project_name}')
+            if attribute_name == 'plugin_manager' and value is None:
+                value = ''
+            if _get_project().update(project_name, **{attribute_name: value}):
+                print(f'... updated project with name {project_name}')
+            else:
+                print(f'... project could not be updated because of: invalid attribute {attribute_name}')
         else:
             print(f'... there is no project with name {project_name}')
     except Exception as e:
         print(f'... project could not be updated because of: {e}')
-    finally:
-        if connection:
-            close_connection_to_ddbb(connection)
 
 
 def check_if_project_exists(project_name):
-    connection = None
     try:
-        connection = connect_to_ddbb()
-        cursor = connection.cursor()
-        cursor.execute('SELECT count(*) FROM project WHERE project_name = ?', (project_name,))
-        total = cursor.fetchone()[0]
-        if total > 0:
-            return True
-        else:
-            return False
+        return _get_project().get(project_name) is not None
     except Exception as e:
         print(f'... could not check projects with name {project_name} because of: {e}')
-    finally:
-        if connection:
-            close_connection_to_ddbb(connection)
 
 
 def delete_project(project_name):
-    connection = None
     try:
-        connection = connect_to_ddbb()
-        cursor = connection.cursor()
         if check_if_project_exists(project_name):
-            cursor.execute('DELETE FROM project WHERE project_name = ?', (project_name,))
-            connection.commit()
+            _get_project().delete(project_name)
             print(f'... deleted project with name {project_name}')
         else:
             print(f'... there is no project with name {project_name}')
     except Exception as e:
         print(f'... project could not be deleted because of: {e}')
-    finally:
-        if connection:
-            close_connection_to_ddbb(connection)
 
 
 def list_projects():
-    connection = None
     try:
-        connection = connect_to_ddbb()
-        cursor = connection.cursor()
-        cursor.execute('SELECT * FROM project')
-        projects = []
-        for project in cursor.fetchall():
-            project = list(project)
-            project[1] = datetime.datetime.fromtimestamp(project[1]).strftime('%d-%m-%Y')
-            projects.append(tuple(project))
-        column_names = [columns[0] for columns in cursor.description]
+        projects = [
+            (name, datetime.datetime.fromtimestamp(start_date).strftime('%d-%m-%Y'), plugin_manager or None)
+            for name, start_date, plugin_manager in _get_project().list_all()
+        ]
         return column_names, projects
     except Exception as e:
         print(f'... could not check projects because of: {e}')
-    finally:
-        if connection:
-            close_connection_to_ddbb(connection)
 
 
 def get_plugin_manager(project_name):
-    connection = None
     try:
-        connection = connect_to_ddbb()
-        cursor = connection.cursor()
-        cursor.execute('SELECT plugin_manager FROM project WHERE project_name = ?', (project_name,))
-        plugin_manager = cursor.fetchone()[0]
-        return plugin_manager
+        project_data = _get_project().get(project_name)
+        return project_data[2] or None
     except Exception as e:
         print(f'... could not check plugin manager for project {project_name} because of: {e}')
-    finally:
-        if connection:
-            close_connection_to_ddbb(connection)

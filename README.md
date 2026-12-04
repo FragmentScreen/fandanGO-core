@@ -35,18 +35,18 @@ This is the core plugin of the FandanGO application.
    pip install -e /path/for/fandanGO-core
    ```
 
-   You will need to run `conda init <SHELLNAME>` prior to this, on Mac this is likely to be `conda init zsh`
+   You will need to run `conda init SHELLNAME` prior to this, on Mac this is likely to be `conda init zsh`
 
 5. Create a launcher file, let's call it "fandanGO", with the following content (replace `/path/for/miniconda/` with the proper path):
 
-   ```bash
+   ```python
    #!/usr/bin/env python3
    import os
    import sys
-   
+
    cmd = 'eval "$(/path/for/miniconda/bin/conda shell.bash hook)" && conda activate fandanGO && '
    cmd += "python -m core %s" % " ".join(sys.argv[1:])
-   
+
    exit(os.WEXITSTATUS(os.system(cmd)))
    ```
 
@@ -62,14 +62,21 @@ This is the core plugin of the FandanGO application.
    alias fandanGO='/path/for/fandanGO'
    ```
 
-8. Create the config.yaml from template
+8. Create the `core.cfg` config file from template and the directory for your core FandanGO data:
 
    ```bash
-   cp config.template.yaml config.yaml'
-   mkdir /home/USERNAME/FandanGOUserData
+   cp core.cfg.template core.cfg
    ```
 
-   edit the config.yaml file DDBB_PATH = /home/USERNAME/FandanGOUserData
+   Then edit the core.cfg file to point to your data directory, e.g. `DDBB_PATH = /out` or `DDBB_PATH = /home/USERNAME/FandanGOUserData`
+
+   Then create the directory for your core FandanGO data:
+
+   ```bash
+   mkdir /out
+   ```
+
+   Data for your projects will be stored here.
 
 9. Play with FandangGO!💃:
 
@@ -100,10 +107,10 @@ A FandanGO plugin should have:
 1. The structure of a Python module installable by pip.
 2. In the `setup.py` file, an entry point for `fandango.plugin` with the following structure:
 
-   ```bash
+   ```python
    entry_points={
-        'fandango.plugin': 'fandanGOPluginName = pythonModuleName'
-    }
+      'fandango.plugin': 'fandanGOPluginName = pythonModuleName'
+   }
    ```
 
 3. A `__init__.py` file with a `Plugin` class extending the `core.Plugin` class with the functions:
