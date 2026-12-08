@@ -1,0 +1,32 @@
+name: Python tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out example plugin
+        uses: actions/checkout@v4
+        with:
+          repository: FragmentScreen/fandanGO-example
+          ref: f34ce8f541d90c717360ff1e6162392fb60ef8e4
+          path: .test-plugins/fandanGO-example
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . -e .test-plugins/fandanGO-example pytest fandanGO-aria==2.2.7
+      - name: "Run tests"
+        run: python -m pytest tests
