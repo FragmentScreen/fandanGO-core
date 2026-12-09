@@ -1,8 +1,8 @@
-# FandanGO - core plugin
+# FandanGO Core
 
 [![OSV Scanner](https://github.com/FragmentScreen/fandanGO-core/actions/workflows/osv-scanner.yml/badge.svg)](https://github.com/FragmentScreen/fandanGO-core/actions/workflows/osv-scanner.yml)
 
-This is the core plugin of the FandanGO application.
+This is the core FandanGO application. It functions as a simple manager for plugins within the FandanGO ecosystem.
 
 ## How to deploy it
 
