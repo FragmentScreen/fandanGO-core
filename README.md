@@ -68,12 +68,12 @@ This is the core plugin of the FandanGO application.
    cp core.cfg.template core.cfg
    ```
 
-   Then edit the core.cfg file to point to your data directory, e.g. `DDBB_PATH = /out` or `DDBB_PATH = /home/USERNAME/FandanGOUserData`
+   Then edit the core.cfg file to point to your data directory, e.g. `DDBB_PATH = ./out` or `DDBB_PATH = /home/USERNAME/FandanGOUserData`
 
    Then create the directory for your core FandanGO data:
 
    ```bash
-   mkdir /out
+   mkdir ./out
    ```
 
    Data for your projects will be stored here.
